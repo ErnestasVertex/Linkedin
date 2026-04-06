@@ -1,0 +1,101 @@
+# =============================================================================
+# LinkedIn Worker — Config Template
+# =============================================================================
+# Copy this file to config.yaml and fill in your details:
+#   cp config.template.yaml config.yaml
+#
+# Then edit config.yaml with your campaign settings.
+# Docs: see INSTALL.md for setup instructions.
+
+# --- Campaign settings (used by `linkedin-worker run`) ---
+campaign:
+  name: "my-campaign"                       # Campaign name — used in tracking DB to group results
+
+  # LinkedIn search URL — go to LinkedIn, search people, copy the URL from browser
+  # Tip: add &network=%5B%22F%22%5D to filter by 1st-degree connections only
+  search_url: "https://www.linkedin.com/search/results/people/?keywords=YOUR_KEYWORD&origin=FACETED_SEARCH&network=%5B%22F%22%5D"
+
+  # Only message people who have this keyword on their profile (leave empty to skip this filter)
+  require_profile_keyword: ""
+
+  # WHO YOU ARE + WHAT YOU WANT — Claude reads this to generate personalized messages
+  # Be specific: your name, company, goal, what kind of meeting you want
+  context: >
+    I'm [Your Name], [Your Role] at [Your Company].
+    We do [what you do]. My goal is [what you want to achieve].
+    First message should [describe the desired outcome, e.g. "set up a call",
+    "start a conversation", "invite to an event"].
+
+# --- ICP (Ideal Customer Profile) — who to message, who to skip ---
+icp:
+  # Always message people with these words in their title/headline
+  strong_titles:
+    - Owner
+    - Founder
+    - CEO
+    - President
+    - Partner
+    - Director
+
+  # Message these if no strong match, but still worth a shot
+  maybe_titles:
+    - Consultant
+    - Advisor
+    - Manager
+    - Head of
+    - Freelance
+
+  # Never message people with these words in their title/headline
+  skip_titles:
+    - Intern
+    - Student
+    - Associate
+    - Assistant
+    - Junior
+
+  # Skip profiles that contain these phrases (case-insensitive)
+  skip_signals:
+    - "Open to work"
+    - "Seeking opportunities"
+    - "Looking for"
+
+# --- Voice — controls the tone and style of generated messages ---
+voice:
+  tone: casual                              # Options: casual, professional, friendly
+
+  # Example message — Claude will match this style. Write how YOU would write.
+  sample_message: >
+    Hey Sarah — saw you're running a content agency.
+    How are you handling the AI content wave with clients?
+
+# --- Session — rate limits and browser behavior ---
+session:
+  batch_size: 20                            # Max people to process per run
+  min_delay_seconds: 45                     # Min pause between actions (seconds)
+  max_delay_seconds: 120                    # Max pause between actions (seconds)
+  screenshot_on_error: true                 # Save screenshot on errors (to data/screenshots/)
+  headless: false                           # false = visible browser (safer, LinkedIn can detect headless)
+  connections_cache_hours: 24               # How long to cache your connections list
+  max_search_pages: 3                       # How many search result pages to scrape
+  max_connects_per_day: 20                  # Daily limit for Connect requests
+  max_comments_per_day: 25                  # Daily limit for comments
+
+# --- Connect campaign (used by `linkedin-worker connect`) ---
+# Searches for posts/people by keyword, comments on posts, sends Connect requests
+connect_campaign:
+  # Keywords to search in LinkedIn content (posts)
+  keywords:
+    - "YOUR_KEYWORD"
+
+  # Keywords to search in LinkedIn people
+  people_search_keywords:
+    - "YOUR_KEYWORD"
+
+  use_content_search: true                  # Search posts by keywords
+  use_people_search: false                  # Search people by keywords
+  max_content_search_pages: 10              # How many content search pages to scrape
+  max_people_search_pages: 3               # How many people search pages to scrape
+
+  # Keywords to detect relevance in posts/profiles (lowercase)
+  gdc_keywords:
+    - "your_keyword"

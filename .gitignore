@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Runtime data
+data/
+!data/.gitkeep
+
+# Environment — NEVER commit .env (contains API keys)
+.env
+.venv/
+venv/
+
+# Active config — copy from config.template.yaml
+config.yaml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
